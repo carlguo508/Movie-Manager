@@ -87,3 +87,7 @@ npm run deploy
 ## License
 
 MIT
+
+## Deploying to GitHub Pages
+
+`npm run deploy` builds with `--mode pages`, and `.env.pages` sets `VITE_TMDB_API_KEY` to empty. Any key you keep in `.env.local` for development is therefore left out of the public build: Vite writes `VITE_*` variables into the JavaScript bundle, where every visitor could read them. On the deployed site each visitor enters their own TMDB key in Settings, and it stays in their browser.
